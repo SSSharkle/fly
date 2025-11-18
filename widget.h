@@ -27,6 +27,7 @@ protected:
 
 private slots:
     void moveButterfly();
+    void moveSpider();
     void animateWings();
 
 
@@ -34,14 +35,18 @@ private slots:
 
 private:
     Ui::Widget *ui;
+    QTimer *moveTimer, *animationTimer,*spiderMoveTimer;
+
     QPixmap wing1, wing2, currentWing;
-    QTimer *moveTimer, *animationTimer;
     int dx, dy;
     bool showFirstWing;
 
-
+    // 蜘蛛相关变量
+    QPixmap spiderImage;
+    int spiderDx, spiderDy;
 
     void removeBlackBackground();
+    QPixmap removeBackground(const QPixmap &inputPixmap);
 
 
 };
